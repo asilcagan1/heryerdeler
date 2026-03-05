@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>8921 Terminal</title>
+
+<style>
+body{
+background:black;
+color:#00ff66;
+font-family:monospace;
+text-align:center;
+overflow:hidden;
+position:relative;
+height:100vh;
+
+/* VHS ve karınca efekti */
+animation: vhs 0.1s infinite;
+}
+
+/* başlık */
+h1{
+font-size:70px;
+margin-top:120px;
+animation: glitch 0.15s infinite;
+}
+
+/* yazılar */
+.status{
+font-size:28px;
+margin-top:30px;
+}
+
+/* giriş butonu */
+button{
+margin-top:40px;
+padding:15px 40px;
+font-size:22px;
+background:#00ff66;
+border:none;
+cursor:pointer;
+}
+
+/* gizli yazı */
+.secret{
+position:absolute;
+bottom:120px;
+width:100%;
+opacity:0.08;
+font-size:30px;
+}
+
+/* gizli bayrak */
+.flag{
+position:absolute;
+bottom:10px;
+right:10px;
+width:220px;
+opacity:0.02;
+mix-blend-mode:difference;
+}
+
+/* glitch animasyonu */
+@keyframes glitch{
+0%{transform:translate(2px,0) skew(0deg);}
+25%{transform:translate(-2px,0) skew(1deg);}
+50%{transform:translate(2px,1px) skew(0deg);}
+75%{transform:translate(-1px,-1px) skew(-1deg);}
+100%{transform:translate(0,0) skew(0deg);}
+}
+
+/* VHS / titreşim animasyonu */
+@keyframes vhs{
+0% {filter: contrast(1) brightness(1) blur(0px) saturate(1);}
+25% {filter: contrast(1.1) brightness(0.95) blur(0.5px) saturate(1.1);}
+50% {filter: contrast(1.05) brightness(1.05) blur(1px) saturate(1);}
+75% {filter: contrast(1) brightness(1) blur(0.5px) saturate(0.95);}
+100% {filter: contrast(1) brightness(1) blur(0px) saturate(1);}
+}
+
+/* karınca / cızırtı efekti */
+body::after{
+content:"";
+position:fixed;
+top:0; left:0;
+width:100%;
+height:100%;
+background:url("https://upload.wikimedia.org/wikipedia/commons/3/3f/Noise.png");
+opacity:0.15;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>8921. TERMİNAL</h1>
+
+<div class="status">Giriş Bulundu.</div>
+
+<div class="status">
+<button onclick="location.href='login.html'">Giriş</button>
+</div>
+
+<div class="secret">
+israil seni izliyor!
+</div>
+
+<img class="flag" src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Flag_of_Israel.svg">
+
+</body>
+</html>

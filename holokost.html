@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Holokost Arşivi</title>
+<style>
+body{
+  background:black;
+  color:#00ff66;
+  font-family:monospace;
+  padding:40px;
+  overflow-x:hidden;
+  overflow-y:scroll;
+  animation: vhs 0.08s infinite;
+  position:relative;
+}
+
+/* VHS / titreşim animasyonu daha belirgin */
+@keyframes vhs{
+0% {filter: contrast(1) brightness(0.9) blur(0.5px) saturate(1);}
+25% {filter: contrast(1.2) brightness(0.95) blur(1px) saturate(1.2);}
+50% {filter: contrast(1.1) brightness(1.1) blur(1.5px) saturate(1);}
+75% {filter: contrast(1) brightness(1) blur(1px) saturate(1);}
+100% {filter: contrast(1.05) brightness(1) blur(0.5px) saturate(1);}
+}
+
+/* Karıncalı / cızırtı efekti */
+body::after{
+content:"";
+position:fixed;
+top:0; left:0;
+width:100%; height:100%;
+background:url("https://upload.wikimedia.org/wikipedia/commons/3/3f/Noise.png");
+opacity:0.15;
+pointer-events:none;
+transition: opacity 0.3s;
+}
+
+/* Başlık */
+h1{
+font-size:50px;
+margin-bottom:20px;
+}
+
+/* Paragraflar */
+p{
+font-size:22px;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+/* Foto galeri */
+.gallery{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-top:40px;
+}
+
+/* Fotoğraflar */
+.gallery img{
+width:100%;
+height:auto;
+object-fit:cover;
+}
+
+/* Siyah sansürlü foto efekti */
+.sansur{
+background:black;
+width:100%;
+height:150px;
+}
+
+/* Sayfa sonu yazısı */
+.footer{
+margin-top:100px;
+font-size:24px;
+text-align:center;
+color:#ff0000;
+}
+
+/* Karınca efekti artışı scroll ile */
+</style>
+</head>
+<body>
+
+<h1>HOLOKOST YALANDIR!</h1>
+
+<p>
+Holokost, II. Dünya Savaşı sırasında Nazi Almanyası tarafından gerçekleştirilen
+sistematik bir soykırımdır. YAHUDİLER BUNU İDDİA EDİYOR. Fakat bunlar gerçek değil.
+ Bunların hepsi, aslında gerçekleşmemiş şeylerin abartılara insanların kafasına sokulması ve insanların yahudilere tapmasıdır.
+ Hepsi orospu çocuğundan ibaret. Artık bunlara inanmayı bırakın. Yahudiler dünyayı yönetiyor.
+
+<p>
+EĞER AZDA OLSA AKLINIZ VARSA, YAHUDİLERİN DÜNYAYI NASIL YÖNETTİĞİNİ ANLAYABİLİRSİNİZ.
+SADECE AKLINIZI ÇALIŞTIRIN!</p>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="footer">
+Daha fazla fotoğraf, İsrail'de mevcut, burada başka BULUNAMAZ.
+</div>
+
+<script>
+// 100 fotoğraf / bazıları sansürlü (siyah kutu)
+const gallery = document.getElementById("gallery");
+for(let i=1;i<=100;i++){
+  let el;
+  // Her 5 fotoğraftan 1'i sansürlü
+  if(i%5===0){
+    el = document.createElement("div");
+    el.className="sansur";
+  }else{
+    el = document.createElement("img");
+    el.src="https://via.placeholder.com/300x200?text=Archive+"+i;
+  }
+  gallery.appendChild(el);
+}
+
+// Scroll ile karıncalanmayı arttır
+window.addEventListener("scroll", ()=>{
+  let maxOpacity = 0.4; // en fazla
+  let scrollRatio = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  document.body.style.setProperty('--noise-opacity', Math.min(scrollRatio*maxOpacity + 0.15, maxOpacity));
+  document.querySelector('body::after'); // pseudo element kontrol etme
+});
+
+</script>
+
+</body>
+</html>

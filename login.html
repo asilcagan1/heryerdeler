@@ -1,0 +1,121 @@
+<<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Terminal Login</title>
+
+<style>
+body{
+background:black;
+color:#00ff66;
+font-family:monospace;
+text-align:center;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+/* VHS / titreşim animasyonu */
+animation: vhs 0.1s infinite;
+}
+
+/* input ve buton */
+input{
+display:block;
+margin:20px auto;
+padding:10px;
+font-size:18px;
+background:black;
+border:1px solid #00ff66;
+color:#00ff66;
+}
+
+button{
+padding:12px 30px;
+font-size:18px;
+background:#00ff66;
+border:none;
+cursor:pointer;
+}
+
+/* hata kutusu */
+#errorBox{
+position:fixed;
+top:40%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#111;
+padding:20px 40px;
+border:2px solid gray;
+color:white;
+opacity:0;
+transition: opacity 2s;
+}
+
+/* glitch / titreşim animasyonu */
+@keyframes glitch{
+0%{transform:translate(2px,0) skew(0deg);}
+25%{transform:translate(-2px,0) skew(1deg);}
+50%{transform:translate(2px,1px) skew(0deg);}
+75%{transform:translate(-1px,-1px) skew(-1deg);}
+100%{transform:translate(0,0) skew(0deg);}
+}
+
+/* VHS titreşim filtresi */
+@keyframes vhs{
+0% {filter: contrast(1) brightness(1) blur(0px) saturate(1);}
+25% {filter: contrast(1.1) brightness(0.95) blur(0.5px) saturate(1.1);}
+50% {filter: contrast(1.05) brightness(1.05) blur(1px) saturate(1);}
+75% {filter: contrast(1) brightness(1) blur(0.5px) saturate(0.95);}
+100% {filter: contrast(1) brightness(1) blur(0px) saturate(1);}
+}
+
+/* karınca / cızırtı efekti */
+body::after{
+content:"";
+position:fixed;
+top:0; left:0;
+width:100%;
+height:100%;
+background:url("https://upload.wikimedia.org/wikipedia/commons/3/3f/Noise.png");
+opacity:0.15;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>GİRİŞ PANELİ</h1>
+
+<input id="user" placeholder="isim">
+<input id="pass" type="password" placeholder="şifre">
+
+<button onclick="login()">Giriş</button>
+
+<div id="errorBox">YANLIŞ ŞİFRE / KULLANICI ADI</div>
+
+<script>
+function login(){
+let u=document.getElementById("user").value
+let p=document.getElementById("pass").value
+
+if(u==="akamar1946" && p==="ntnyhd19461945888888"){
+location.href="holokost.html"
+}
+else{
+let box=document.getElementById("errorBox")
+box.style.opacity="1"
+
+setTimeout(()=>{
+box.style.opacity="0"
+},2000)
+}
+}
+</script>
+
+</body>
+</html>
